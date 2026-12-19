@@ -1,6 +1,5 @@
 # First-Batch Focused Metric Scripts
 
-This package contains only calculation scripts for the first-batch Cas12a MD dataset. Plotting scripts and unrelated analyses such as SASA/RMSF, entry-grid volume, networks, clustering, and keyframe rendering were intentionally removed.
 
 ## Scripts
 
