@@ -16,3 +16,7 @@ python analysis_scripts/calculate_ruvc_pocket_backbone_rmsd.py
 ```
 
 The scripts write CSV outputs under `outputs/` inside this package.
+
+## Naming and scope
+
+The four output system labels use the full `OsDEP1-...` names. The loader maps them to legacy input directory names for the original 20-100 ns first-batch data. The 300 ns DCD archive cannot be read by this loader without matching topology and solute atom-index files.

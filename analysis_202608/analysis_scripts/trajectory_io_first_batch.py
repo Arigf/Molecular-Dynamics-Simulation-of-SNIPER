@@ -10,7 +10,8 @@ import mdtraj as md
 import numpy as np
 
 
-SYSTEMS = ("Match-Full", "Match-Split", "MM-Full", "MM-Split")
+SYSTEMS = ("OsDEP1-PM-Full", "OsDEP1-PM-Split", "OsDEP1-MM17-Full", "OsDEP1-MM17-Split")
+LEGACY_DIRECTORIES = dict(zip(SYSTEMS, ("Match-Full", "Match-Split", "MM-Full", "MM-Split")))
 
 
 def project_root() -> Path:
@@ -37,8 +38,8 @@ def repair_nucleic_bonds(topology) -> None:
 
 
 def production_prefixes(system: str) -> list[Path]:
-    base = PROD / system
-    if system == "MM-Split":
+    base = PROD / LEGACY_DIRECTORIES[system]
+    if system == "OsDEP1-MM17-Split":
         return [base / f"prod_{i:04d}" for i in range(1, 6)] + [base / "prod_0006_95ns"]
     return [base / "prod_0001_100ns"]
 
@@ -53,13 +54,13 @@ def load_system(system: str, start_ns: float = 20.0, end_ns: float = 100.0, stri
         raise ValueError(f"Unknown system: {system}")
     prefixes = production_prefixes(system)
     atom_indices = np.loadtxt(str(prefixes[0]) + "_solute_atom_indices.txt", dtype=int)
-    full = md.load_pdb(str(EQ / system / "06_unrestrained_stability_npt.pdb"))
+    full = md.load_pdb(str(EQ / LEGACY_DIRECTORIES[system] / "06_unrestrained_stability_npt.pdb"))
     topology = full.atom_slice(atom_indices).topology
     del full
     repair_nucleic_bonds(topology)
 
     chunks = [md.load(str(prefix) + "_solute.dcd", top=topology) for prefix in prefixes]
-    if system == "MM-Split":
+    if system == "OsDEP1-MM17-Split":
         chunks = [chunk[1::2] for chunk in chunks[:5]] + [chunks[5]]
     trajectory = md.join(chunks, check_topology=True, discard_overlapping_frames=False)
     if trajectory.n_frames != 1000:
