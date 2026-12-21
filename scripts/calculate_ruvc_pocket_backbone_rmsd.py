@@ -9,7 +9,7 @@ import mdtraj as md
 import numpy as np
 import pandas as pd
 
-from run_md_simulation import SYSTEMS, load_system, residue_heavy_atoms
+from trajectory_io import SYSTEMS, load_system, residue_heavy_atoms
 
 
 OUT = Path(__file__).resolve().parent / "outputs" / "ruvc_pocket_backbone_rmsd"

@@ -1,3 +1,4 @@
+openmm==8.5.2
 numpy
 pandas
 scipy
