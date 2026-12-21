@@ -9,10 +9,10 @@ import mdtraj as md
 import numpy as np
 import pandas as pd
 
-from trajectory_io_first_batch import SYSTEMS, load_system, residue_heavy_atoms
+from run_md_simulation import SYSTEMS, load_system, residue_heavy_atoms
 
 
-OUT = Path(__file__).resolve().parents[1] / "outputs" / "ruvc_pocket_backbone_rmsd"
+OUT = Path(__file__).resolve().parent / "outputs" / "ruvc_pocket_backbone_rmsd"
 CATALYTIC_RESIDUES = (832, 925, 1180)
 PROTEIN_BACKBONE_ATOM_NAMES = {"N", "CA", "C", "O"}
 
@@ -41,7 +41,7 @@ def rmsd_to_first_frame(trajectory, atom_ids: np.ndarray) -> np.ndarray:
 
 
 def calculate_system(system: str) -> pd.DataFrame:
-    trajectory, topology, time_ns = load_system(system, start_ns=20.0, end_ns=100.0, stride_ns=1.0)
+    trajectory, topology, time_ns = load_system(system, start_ns=20.0, end_ns=300.0, stride_ns=0.1)
     catalytic_atoms = require_atoms(
         system,
         "RuvC catalytic residues",
@@ -85,7 +85,7 @@ def summarize(timeseries: pd.DataFrame) -> pd.DataFrame:
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     timeseries = pd.concat([calculate_system(system) for system in SYSTEMS], ignore_index=True)
-    timeseries.to_csv(OUT / "ruvc_pocket_backbone_rmsd_timeseries_20_100ns.csv", index=False)
+    timeseries.to_csv(OUT / "ruvc_pocket_backbone_rmsd_timeseries_20_300ns.csv", index=False)
     summarize(timeseries).to_csv(OUT / "ruvc_pocket_backbone_rmsd_summary.csv", index=False)
     print(OUT)
 

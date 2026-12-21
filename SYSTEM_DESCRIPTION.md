@@ -1,6 +1,6 @@
 # System Description
 
-This dataset contains the first-batch Cas12a MD systems used to compare full-length versus split crRNA and perfect-match versus M17-mismatch guide-target hybrids.
+This dataset contains the Cas12a MD systems used to compare full-length versus split crRNA and perfect-match versus M17-mismatch guide-target hybrids.
 
 ## Systems
  
@@ -13,20 +13,17 @@ This dataset contains the first-batch Cas12a MD systems used to compare full-len
  `OsDEP1-MM17-Split` : Split crRNA with a mismatch at protospacer position 17.
  
 
-## Chain and Register Definitions
+## Chain identifiers
 
-- Chain `A`: Cas12a protein.
-- Chain `B`: target DNA strand.
-- Full-crRNA systems: crRNA is chain `C`, residues 1-44.
-- Split-crRNA systems: front crRNA segment is chain `C`, residues 1-34; back crRNA segment is chain `D`, residues 1-10.
-- Guide-equivalent positions are `eq1-eq44`.
-- In split-crRNA systems, chain `D` residues 1-10 correspond to guide-equivalent positions `eq35-eq44`.
-- Target mapping used in the analysis: target DNA chain `B` residue = `64 - guide_equivalent_position`.
-- Under this mapping, `eq14-eq44` map to target residues `B50-B20`; `eq1-eq13` have no mapped target residue in chain `B`.
+The starting PDBs use A for Cas12a, D for target DNA, E for full-length crRNA or the first fragment, F for the second fragment in split systems and M for magnesium. DNA residue D21 is C in PM and G in MM17.
+
+## Analysis register
+
+In the original analysis numbering, chain B is target DNA and chain C contains guide positions 1–44 (1–34 in split systems). Chain D residues 1–10 in the split topology correspond to guide positions 35–44. Guide positions 14–44 map to target residues B50–B20 (64 minus the guide position). Positions 1–13 have no mapped target residue in this register.
 
 ## MD Setup
 
-The first-batch simulations used OpenMM with:
+The simulations used OpenMM 8.5.2 with:
 
 - `amber14-all.xml`
 - `amber14/tip3p.xml`
@@ -39,5 +36,4 @@ The first-batch simulations used OpenMM with:
 - 2 fs timestep
 - nominal 2.5 mM MgCl2 and 37.5 mM KCl
 
-The production trajectories are solute-only DCD files. Each DCD should be read together with the matching `*_solute_atom_indices.txt` file and the corresponding production final PDB.
-
+The production trajectories are solute-only DCD files. Use the matching solute topology for each trajectory as described in the [README](README.md).
