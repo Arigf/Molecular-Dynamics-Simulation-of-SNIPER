@@ -1,4 +1,3 @@
-"""Reconstructed SNIPER protocol using the July 2026 OpenMM handoff and Methods."""
 import argparse
 import random
 from pathlib import Path
