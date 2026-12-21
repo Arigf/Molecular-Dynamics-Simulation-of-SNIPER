@@ -22,7 +22,7 @@ Following equilibration, a single 300-ns production MD simulation was performed 
 
 ## Running the reconstructed protocol
 
-[run_md_simulation.py](run_md_simulation.py) adapts the July 2026 handoff restraint selection and follows the supplied Methods. The original production driver was unavailable. Reconstruction choices include pH 7 for hydrogen placement, bulk-water replacement for salt placement, harmonic restraints of 1,000 kJ mol⁻¹ nm⁻², a Langevin middle integrator (1 ps⁻¹), and a Monte Carlo barostat every 25 steps. Minimization progressively releases solute heavy atoms, retaining backbone, catalytic and magnesium restraints in the intermediate stage. Heating starts at 10 K.
+[run_md_simulation.py](run_md_simulation.py) 
 
 Before adding water, the driver applies the handoff's restrained, nonperiodic minimization to the hydrogenated structure. It then builds the periodic system and performs the three solvent-phase minimization stages.
 
